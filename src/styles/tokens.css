@@ -1,0 +1,63 @@
+:root {
+  /* Core Surfaces */
+  --bg-primary: #080B12;
+  --bg-secondary: #0D1320;
+  --bg-elevated: #111827;
+  --bg-glass: rgba(15, 23, 42, 0.62);
+  --bg-glass-hover: rgba(22, 33, 56, 0.78);
+  --bg-terminal: rgba(8, 12, 22, 0.92);
+
+  /* Brand Accents */
+  --accent-primary: #398BFF;
+  --accent-hover: #5CA2FF;
+  --accent-active: #2575EB;
+  --accent-soft: rgba(57, 139, 255, 0.12);
+  --accent-glow: rgba(57, 139, 255, 0.28);
+  --accent-glow-strong: rgba(57, 139, 255, 0.45);
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-medium: rgba(148, 163, 184, 0.24);
+  --border-accent: rgba(57, 139, 255, 0.42);
+
+  /* Typography Colors (WCAG AA+ on #080B12) */
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --status-online: #34D399;
+  --status-error: #F87171;
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.25rem, 4.8vw, 3.6rem);
+  --text-subtitle: clamp(1.2rem, 2.2vw, 1.75rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.4rem);
+  --text-h3: clamp(1.125rem, 1.5vw, 1.35rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --container-px: clamp(1.25rem, 4vw, 2.5rem);
+  --section-py: clamp(4rem, 8vw, 6rem);
+  --nav-height: 72px;
+
+  /* Radii & Depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --blur-glass: blur(14px);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-accent: 0 0 28px var(--accent-glow);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 280ms var(--ease-out);
+}
