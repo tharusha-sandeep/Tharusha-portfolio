@@ -13,7 +13,7 @@
 - [x] **Phase 5:** Experience & Education timelines
 - [x] **Phase 6:** Featured Projects showcase, modal & GitHub activity strip
 - [x] **Phase 7:** Contact section & Footer
-- [ ] **Phase 8:** Motion animations, interactive terminal, 3D tilt & particles
+- [x] **Phase 8:** Motion animations, interactive terminal, 3D tilt & particles
 - [ ] **Phase 9:** Responsive optimization & accessibility audit
 - [ ] **Phase 10:** Automated testing, QA, performance & security verification
 - [ ] **Phase 11:** Documentation (`README.md`), final GitHub push & Vercel deployment
@@ -43,3 +43,10 @@
   - Added `.env.example` documenting `VITE_CONTACT_ENDPOINT=` with zero committed secrets.
   - Implemented `Footer` (`src/components/layout/Footer.jsx` + `Footer.module.css`) and `BackToTop` (`src/components/common/BackToTop.jsx` + `BackToTop.module.css`, threshold `400px`, reduced-motion-aware scroll behavior).
   - Cleaned up `src/App.jsx` (removed all temporary placeholders and deleted `src/App.module.css`), added `tests/Contact.test.jsx` and `tests/Footer.test.jsx`, and updated `tests/App.test.jsx` (`36/36` Vitest tests passing across 11 suites, clean `eslint .`, `vite build`, and Vite dev server boot).
+- **Phase 8 (Completed):**
+  - Added reusable `Reveal` (`src/components/common/Reveal.jsx`) with GPU-friendly `opacity`/`y` reveals (`viewport={{ once: true, amount: 0.12 }}`), immediate hero entrance stagger, and static rendering when `useReducedMotion()` is `true`.
+  - Enhanced `Timeline` (`src/components/common/Timeline.jsx`) with scroll-triggered vertical rail draw (`scaleY: 0 -> 1`, `transformOrigin: top`) and staggered entry reveals (instant render under reduced motion).
+  - Implemented `ParticleField` (`src/components/interactive/ParticleField.jsx` + `ParticleField.module.css`) behind Hero with capped particles (`36` desktop / `16` tablet-mobile), `IntersectionObserver` + `document.hidden` loop pausing, canvas `getContext('2d')` guard, and reduced-motion skip.
+  - Upgraded `DeveloperTerminal` (`src/components/interactive/DeveloperTerminal.jsx` + `DeveloperTerminal.module.css`) to a full interactive CLI supporting all 9 commands from `src/data/terminalCommands.js`, `ArrowUp`/`ArrowDown` history navigation, clickable quick-command chips, and internal-only scroll.
+  - Implemented `TiltCard` (`src/components/interactive/TiltCard.jsx` + `TiltCard.module.css`) wrapping `ProjectCard` with clamped `±5deg` 3D tilt and subtle blue cursor sheen, automatically disabled on touch/coarse pointers and `prefers-reduced-motion`.
+  - Added `IntersectionObserver` and `HTMLCanvasElement.prototype.getContext` fallbacks in `tests/setup.js`, plus `tests/DeveloperTerminal.test.jsx`, `tests/TiltCard.test.jsx`, and `tests/ParticleField.test.jsx` (`44/44` Vitest tests passing across 14 suites with zero warnings, clean `eslint .`, `vite build`, and Vite dev server boot).

@@ -3,6 +3,7 @@ import { profile } from '../data/profile.js';
 import { educationHistory, workExperience } from '../data/experience.js';
 import SectionHeader from '../components/common/SectionHeader.jsx';
 import GlassCard from '../components/common/GlassCard.jsx';
+import Reveal from '../components/common/Reveal.jsx';
 import styles from './About.module.css';
 
 export default function About() {
@@ -44,14 +45,16 @@ export default function About() {
 
   return (
     <section id="about" className="container section" aria-labelledby="about-heading">
-      <SectionHeader
-        id="about-heading"
-        eyebrow="01 / ABOUT ME"
-        title="Software Engineering & Full-Stack Focus"
-        subtitle="Grounded in computer science fundamentals, clean object-oriented design, and end-to-end web development."
-      />
+      <Reveal>
+        <SectionHeader
+          id="about-heading"
+          eyebrow="01 / ABOUT ME"
+          title="Software Engineering & Full-Stack Focus"
+          subtitle="Grounded in computer science fundamentals, clean object-oriented design, and end-to-end web development."
+        />
+      </Reveal>
 
-      <div className={styles.grid}>
+      <Reveal delay={0.08} className={styles.grid}>
         <GlassCard className={styles.narrativeCard} hoverable={false}>
           <p className={styles.paragraph}>
             I am <span className={styles.highlight}>{profile.fullName}</span>, a 4th-year{' '}
@@ -92,7 +95,7 @@ export default function About() {
             );
           })}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -13,6 +13,7 @@ import {
 import { profile } from '../data/profile.js';
 import SectionHeader from '../components/common/SectionHeader.jsx';
 import GlassCard from '../components/common/GlassCard.jsx';
+import Reveal from '../components/common/Reveal.jsx';
 import { GitHubIcon, LinkedInIcon } from '../components/common/SocialIcons.jsx';
 import styles from './Contact.module.css';
 
@@ -202,14 +203,16 @@ export default function Contact({
 
   return (
     <section id="contact" className="container section" aria-labelledby="contact-heading">
-      <SectionHeader
-        id="contact-heading"
-        eyebrow="06 / CONTACT"
-        title="Get In Touch"
-        subtitle="Connect directly by email, social profiles, or send a message below."
-      />
+      <Reveal>
+        <SectionHeader
+          id="contact-heading"
+          eyebrow="06 / CONTACT"
+          title="Get In Touch"
+          subtitle="Connect directly by email, social profiles, or send a message below."
+        />
+      </Reveal>
 
-      <div className={styles.grid}>
+      <Reveal delay={0.08} className={styles.grid}>
         <GlassCard className={styles.infoCard} hoverable={false}>
           <div>
             <h3 className={styles.cardTitle}>Direct Contact</h3>
@@ -433,7 +436,7 @@ export default function Contact({
             </div>
           </form>
         </GlassCard>
-      </div>
+      </Reveal>
     </section>
   );
 }

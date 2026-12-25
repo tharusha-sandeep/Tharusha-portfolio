@@ -5,6 +5,8 @@ import { profile } from '../data/profile.js';
 import { coreStack } from '../data/skills.js';
 import TypingText from '../components/interactive/TypingText.jsx';
 import DeveloperTerminal from '../components/interactive/DeveloperTerminal.jsx';
+import ParticleField from '../components/interactive/ParticleField.jsx';
+import Reveal from '../components/common/Reveal.jsx';
 import styles from './Hero.module.css';
 
 export default function Hero() {
@@ -13,10 +15,11 @@ export default function Hero() {
   return (
     <section id="home" className={styles.hero} aria-labelledby="hero-heading">
       <div className={styles.ambientGlow} aria-hidden="true" />
+      <ParticleField />
 
       <div className={`container ${styles.containerInner}`}>
         <div className={styles.grid}>
-          <div className={styles.leftColumn}>
+          <Reveal immediate delay={0} y={14} className={styles.leftColumn}>
             <div className={styles.statusBadge}>
               <span className={styles.statusDot} aria-hidden="true" />
               <span>{profile.currentRole}</span>
@@ -69,9 +72,9 @@ export default function Hero() {
                 <Mail size={19} aria-hidden="true" />
               </a>
             </div>
-          </div>
+          </Reveal>
 
-          <div className={styles.rightColumn}>
+          <Reveal immediate delay={0.08} y={14} className={styles.rightColumn}>
             <div className={styles.portraitFrame}>
               <div className={styles.portraitInner}>
                 {avatarFailed ? (
@@ -94,10 +97,16 @@ export default function Hero() {
             </div>
 
             <DeveloperTerminal />
-          </div>
+          </Reveal>
         </div>
 
-        <div className={`glass-surface ${styles.stackBar}`} aria-label="Core stack">
+        <Reveal
+          immediate
+          delay={0.14}
+          y={14}
+          className={`glass-surface ${styles.stackBar}`}
+          aria-label="Core stack"
+        >
           <span className={styles.stackLabel}>Core Stack</span>
           <ul className={styles.stackList}>
             {coreStack.map((tech) => (
@@ -106,7 +115,7 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

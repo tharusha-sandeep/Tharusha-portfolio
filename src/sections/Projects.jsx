@@ -2,6 +2,8 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { projectFilters, projects } from '../data/projects.js';
 import { useGitHubRepos } from '../hooks/useGitHubRepos.js';
 import SectionHeader from '../components/common/SectionHeader.jsx';
+import Reveal from '../components/common/Reveal.jsx';
+import TiltCard from '../components/interactive/TiltCard.jsx';
 import ProjectCard from '../components/projects/ProjectCard.jsx';
 import ProjectModal from '../components/projects/ProjectModal.jsx';
 import GitHubShowcase from '../components/projects/GitHubShowcase.jsx';
@@ -32,14 +34,16 @@ export default function Projects() {
 
   return (
     <section id="projects" className="container section" aria-labelledby="projects-heading">
-      <SectionHeader
-        id="projects-heading"
-        eyebrow="04 / PROJECTS"
-        title="Featured Projects"
-        subtitle="Verified individual and collaborative full-stack builds with clear separation between team context and my individual contributions."
-      />
+      <Reveal>
+        <SectionHeader
+          id="projects-heading"
+          eyebrow="04 / PROJECTS"
+          title="Featured Projects"
+          subtitle="Verified individual and collaborative full-stack builds with clear separation between team context and my individual contributions."
+        />
+      </Reveal>
 
-      <div className={styles.filterBar} role="group" aria-label="Filter projects by scope">
+      <Reveal delay={0.06} className={styles.filterBar} role="group" aria-label="Filter projects by scope">
         {projectFilters.map((filter) => {
           const isActive = activeFilter === filter;
           return (
@@ -54,19 +58,24 @@ export default function Projects() {
             </button>
           );
         })}
-      </div>
+      </Reveal>
 
       <div className={styles.grid}>
-        {filteredProjects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onOpenDetails={handleOpenDetails}
-          />
+        {filteredProjects.map((project, index) => (
+          <Reveal key={project.id} delay={index * 0.06}>
+            <TiltCard>
+              <ProjectCard
+                project={project}
+                onOpenDetails={handleOpenDetails}
+              />
+            </TiltCard>
+          </Reveal>
         ))}
       </div>
 
-      <GitHubShowcase repos={repos} isLoading={isLoading} source={source} />
+      <Reveal delay={0.08}>
+        <GitHubShowcase repos={repos} isLoading={isLoading} source={source} />
+      </Reveal>
 
       <ProjectModal
         project={selectedProject}

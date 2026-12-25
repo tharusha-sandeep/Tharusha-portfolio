@@ -6,14 +6,14 @@
   padding-left: 2.5rem;
 }
 
-.timeline::before {
-  content: '';
+.rail {
   position: absolute;
   top: 0.5rem;
   bottom: 0.5rem;
   left: 11px;
   width: 2px;
   border-radius: var(--radius-pill);
+  transform-origin: top center;
   background: linear-gradient(
     180deg,
     rgba(57, 139, 255, 0.55) 0%,
@@ -178,7 +178,7 @@
     padding-left: 1.85rem;
   }
 
-  .timeline::before {
+  .rail {
     left: 7px;
   }
 
