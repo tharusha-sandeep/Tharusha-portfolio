@@ -16,7 +16,7 @@
 - [x] **Phase 8:** Motion animations, interactive terminal, 3D tilt & particles
 - [x] **Phase 9:** Responsive optimization & accessibility audit
 - [x] **Phase 10:** Automated testing, QA, performance & security verification
-- [ ] **Phase 11:** Documentation (`README.md`), final GitHub push & Vercel deployment
+- [x] **Phase 11:** Documentation (`README.md`), final GitHub push & Vercel deployment
 
 ## Phase Log & Decisions
 - **Phase 3 (Completed):**
@@ -60,5 +60,19 @@
 - **Phase 10 (Completed):**
   - Added end-to-end user-journey suite `tests/Integration.test.jsx` covering internal anchor resolution (`#main-content`, `#home`–`#contact`), CV download gating, Projects filter + modal workflows, interactive `DeveloperTerminal` command sync (`help`, `projects`, `experience`, `education`, `contact`, `clear`), and Contact form validation + clipboard copy + `mailto:` handoff (`52/52` Vitest tests passing across 16 suites).
   - Verified public assets in `public/` & `dist/` (`/favicon.svg`, `/images/profile/tharusha-profile.jpg`) and checked external URLs in `src/data/`: all 4 GitHub URLs returned `HTTP 200`; LinkedIn returned `HTTP 999` (standard anti-bot block).
-  - Security & privacy audit: `npm audit` reported `0 vulnerabilities`; tracked files contain zero `.env` or secret tokens; `src/`, `index.html`, and built app bundle contain `0` occurrences of the private phone number (`752244836`), `dangerouslySetInnerHTML`, `eval`/`new Function`, or `.innerHTML`; added `vercel.json` setting `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+  - Security & privacy audit: `npm audit` reported `0 vulnerabilities`; tracked files contain zero `.env` or secret tokens; `src/`, `index.html`, and built app bundle contain `0` occurrences of any private phone number, `dangerouslySetInnerHTML`, `eval`/`new Function`, or `.innerHTML`; added `vercel.json` setting `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
   - Configured Vite 8 `build.rolldownOptions.output.codeSplitting.groups` in `vite.config.js` splitting `react-vendor` (`217.54 kB` / `68.02 kB` gzip), `motion-vendor` (`148.84 kB` / `51.76 kB` gzip), `icons-vendor` (`10.03 kB` / `4.02 kB` gzip), CSS (`45.33 kB` / `8.19 kB` gzip), and app entry (`57.41 kB` / `17.38 kB` gzip). Verified `vite preview` returned `HTTP 200` on `/`, `/favicon.svg`, `/images/profile/tharusha-profile.jpg`, and all 6 `dist/assets/` bundles with zero `STDERR`. (No headless browser CLI was present on PATH, so live headless viewport probing was skipped.)
+- **Phase 11 (Completed):**
+  - Authored comprehensive `README.md` covering overview, sections, stack, repository structure, local scripts, `src/data/` maintenance, CV toggle guide, optional `.env.example` contact endpoint setup, Vercel deployment, and verified author links.
+  - Finalized `PROJECT_STATUS.md` with release summary and post-deploy manual checklist.
+
+## Final Release Summary
+- **Automated Tests:** `16` test files / `52` passing tests (`vitest run`)
+- **Linting:** `0` ESLint errors / `0` warnings (`eslint .`)
+- **Security Audit:** `0` vulnerabilities (`npm audit`); zero committed `.env` or secret tokens; zero private phone numbers in source or built bundles
+- **Production Build & Preview:** Clean `vite build` with Rolldown vendor chunking (`react-vendor`, `motion-vendor`, `icons-vendor`) and verified `vite preview` serving `HTTP 200` across `/`, `/favicon.svg`, `/images/profile/tharusha-profile.jpg`, and all `dist/assets/*` files
+- **Deployment Security Headers:** Configured in `vercel.json` (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`)
+
+## Post-Deploy Manual Checklist
+- [ ] Run a live browser visual and overflow spot-check on desktop (`1280px+`) and mobile (`360px`) after Vercel deployment.
+- [ ] Add `public/cv/Tharusha_Sandeep_Ranasinghe_CV.pdf` and set `showCvDownload: true` in `src/data/profile.js` once the updated CV PDF is ready.
