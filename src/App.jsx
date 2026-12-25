@@ -6,11 +6,11 @@ import SkipToContent from './components/common/SkipToContent.jsx';
 import ScrollProgress from './components/common/ScrollProgress.jsx';
 import Navbar from './components/layout/Navbar.jsx';
 import Hero from './sections/Hero.jsx';
+import About from './sections/About.jsx';
+import Skills from './sections/Skills.jsx';
 import styles from './App.module.css';
 
 const PLACEHOLDER_SECTIONS = [
-  { id: 'about', title: 'About Me', phase: 'Phase 4' },
-  { id: 'skills', title: 'Technical Skills', phase: 'Phase 4' },
   { id: 'experience', title: 'Work Experience', phase: 'Phase 5' },
   { id: 'projects', title: 'Featured Projects', phase: 'Phase 6' },
   { id: 'education', title: 'Education', phase: 'Phase 5' },
@@ -29,6 +29,8 @@ export default function App() {
 
       <main id="main-content">
         <Hero />
+        <About />
+        <Skills />
 
         {PLACEHOLDER_SECTIONS.map((section) => (
           <section

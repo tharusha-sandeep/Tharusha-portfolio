@@ -9,7 +9,7 @@
 - [x] **Phase 1:** UI/UX design system, responsive wireframes & project architecture
 - [x] **Phase 2:** Project initialization, Vitest/ESLint setup, data modules & GitHub remote setup
 - [x] **Phase 3:** Navbar, ScrollProgress & Hero section
-- [ ] **Phase 4:** About & Technical Skills sections
+- [x] **Phase 4:** About & Technical Skills sections
 - [ ] **Phase 5:** Experience & Education timelines
 - [ ] **Phase 6:** Featured Projects showcase, modal & GitHub activity strip
 - [ ] **Phase 7:** Contact section & Footer
@@ -24,3 +24,8 @@
   - Replaced removed `lucide-react` v1 brand icons (`Github`, `Linkedin`) with a shared accessible `src/components/common/SocialIcons.jsx` helper (`GitHubIcon`, `LinkedInIcon`).
   - Kept `Download CV` button gated behind `profile.showCvDownload === false`; omitted any phone number from the DOM; added `rel="noopener noreferrer"` on external social links.
   - Added `tests/Navbar.test.jsx` and `tests/Hero.test.jsx` and updated `tests/App.test.jsx` (`14/14` Vitest tests passing alongside clean `eslint .`, `vite build`, and Vite dev server boot).
+- **Phase 4 (Completed):**
+  - Added reusable `SectionHeader` (`src/components/common/SectionHeader.jsx`) and `GlassCard` (`src/components/common/GlassCard.jsx`) primitives with CSS Modules.
+  - Implemented `About` (`src/sections/About.jsx`) with verified narrative and 2×2 quick-fact cards (Raxwo internship, SLIIT degree, Mawanella location, Sinhala/English languages; zero fabricated claims, no outdated "seeking" wording, no phone number).
+  - Implemented `Skills` (`src/sections/Skills.jsx`) rendering all 6 verified categories from `src/data/skills.js` cleanly with `lucide-react` icons and no fake proficiency bars or unverified technologies.
+  - Replaced `#about` and `#skills` placeholders in `src/App.jsx`, added `tests/About.test.jsx` and `tests/Skills.test.jsx`, and updated `tests/App.test.jsx` (`18/18` Vitest tests passing, clean `eslint .`, `vite build`, and Vite dev server boot).
