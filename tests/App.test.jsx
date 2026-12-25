@@ -2,12 +2,12 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import App from '../src/App.jsx';
 import { profile } from '../src/data/profile.js';
 
-describe('App Phase 6 shell', () => {
+describe('App Phase 7 complete shell', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it('renders skip link, main landmark, real sections through Phase 6, and final contact placeholder', async () => {
+  it('renders skip link, main landmark, all 7 completed sections, and footer with zero placeholders', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
 
     const { container } = render(<App />);
@@ -30,20 +30,12 @@ describe('App Phase 6 shell', () => {
     const sections = Array.from(container.querySelectorAll('main > section'));
     expect(sections.map((el) => el.id)).toEqual(profile.navLinks.map((link) => link.id));
 
-    const projectsSection = container.querySelector('section#projects');
-    expect(
-      within(projectsSection).getByRole('heading', { level: 2, name: /Featured Projects/i })
-    ).toBeInTheDocument();
-    expect(
-      within(projectsSection).getByRole('heading', {
-        level: 3,
-        name: /LibraHub — Library Management System/i,
-      })
-    ).toBeInTheDocument();
-
     const contactSection = container.querySelector('section#contact');
-    expect(within(contactSection).getByText(/scheduled for Phase 7/i)).toBeInTheDocument();
+    expect(
+      within(contactSection).getByRole('heading', { level: 2, name: /Get In Touch/i })
+    ).toBeInTheDocument();
 
-    expect(container.textContent).not.toMatch(/scheduled for Phase 6/i);
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/Section anchor initialized|scheduled for Phase/i);
   });
 });

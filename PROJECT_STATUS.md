@@ -12,7 +12,7 @@
 - [x] **Phase 4:** About & Technical Skills sections
 - [x] **Phase 5:** Experience & Education timelines
 - [x] **Phase 6:** Featured Projects showcase, modal & GitHub activity strip
-- [ ] **Phase 7:** Contact section & Footer
+- [x] **Phase 7:** Contact section & Footer
 - [ ] **Phase 8:** Motion animations, interactive terminal, 3D tilt & particles
 - [ ] **Phase 9:** Responsive optimization & accessibility audit
 - [ ] **Phase 10:** Automated testing, QA, performance & security verification
@@ -38,3 +38,8 @@
   - Added `useGitHubRepos` (`src/hooks/useGitHubRepos.js`) fetching `https://api.github.com/users/tharusha-sandeep/repos?sort=updated&per_page=6` with `AbortController` cleanup, 15-minute `sessionStorage` caching, and graceful static fallback derived from `src/data/projects.js` on offline/`403` rate-limit responses.
   - Implemented `ProjectCard`, accessible `ProjectModal` (focus management, focus trap, body scroll lock, `Escape`/backdrop/close dismissal, separated Team Context vs. My Contributions), `GitHubShowcase`, and `Projects` (`04 / PROJECTS` with `All` / `Individual` / `Team` scope filters).
   - Replaced `#projects` placeholder in `src/App.jsx`, added `tests/Projects.test.jsx`, and updated `tests/App.test.jsx` (`27/27` Vitest tests passing with zero warnings, clean `eslint .`, `vite build`, and Vite dev server boot).
+- **Phase 7 (Completed):**
+  - Implemented `Contact` (`src/sections/Contact.jsx` + `Contact.module.css`) featuring direct contact info (`tharusandeep2001@gmail.com` with clipboard copy & `aria-live="polite"` confirmation, Mawanella location, GitHub/LinkedIn links with `rel="noopener noreferrer"`, CV gated behind `profile.showCvDownload`, zero phone number) and a validated contact form with inline errors, hidden honeypot, and dual submission (`VITE_CONTACT_ENDPOINT` JSON POST or URL-encoded `mailto:` fallback).
+  - Added `.env.example` documenting `VITE_CONTACT_ENDPOINT=` with zero committed secrets.
+  - Implemented `Footer` (`src/components/layout/Footer.jsx` + `Footer.module.css`) and `BackToTop` (`src/components/common/BackToTop.jsx` + `BackToTop.module.css`, threshold `400px`, reduced-motion-aware scroll behavior).
+  - Cleaned up `src/App.jsx` (removed all temporary placeholders and deleted `src/App.module.css`), added `tests/Contact.test.jsx` and `tests/Footer.test.jsx`, and updated `tests/App.test.jsx` (`36/36` Vitest tests passing across 11 suites, clean `eslint .`, `vite build`, and Vite dev server boot).

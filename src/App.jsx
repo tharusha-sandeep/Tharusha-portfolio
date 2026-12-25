@@ -4,34 +4,16 @@ import { profile } from './data/profile.js';
 import { useActiveSection } from './hooks/useActiveSection.js';
 import SkipToContent from './components/common/SkipToContent.jsx';
 import ScrollProgress from './components/common/ScrollProgress.jsx';
+import BackToTop from './components/common/BackToTop.jsx';
 import Navbar from './components/layout/Navbar.jsx';
+import Footer from './components/layout/Footer.jsx';
 import Hero from './sections/Hero.jsx';
 import About from './sections/About.jsx';
 import Skills from './sections/Skills.jsx';
 import Experience from './sections/Experience.jsx';
 import Projects from './sections/Projects.jsx';
 import Education from './sections/Education.jsx';
-import styles from './App.module.css';
-
-function PlaceholderSection({ id, title, phase }) {
-  return (
-    <section
-      id={id}
-      className={`container section ${styles.placeholderSection}`}
-      aria-labelledby={`${id}-heading`}
-    >
-      <div className={`glass-surface ${styles.placeholderCard}`}>
-        <span className={styles.placeholderTag}>#{id}</span>
-        <h2 id={`${id}-heading`} className={styles.placeholderHeading}>
-          {title}
-        </h2>
-        <p className={styles.placeholderCopy}>
-          Section anchor initialized — scheduled for {phase}.
-        </p>
-      </div>
-    </section>
-  );
-}
+import Contact from './sections/Contact.jsx';
 
 export default function App() {
   const sectionIds = useMemo(() => profile.navLinks.map((link) => link.id), []);
@@ -50,8 +32,11 @@ export default function App() {
         <Experience />
         <Projects />
         <Education />
-        <PlaceholderSection id="contact" title="Contact" phase="Phase 7" />
+        <Contact />
       </main>
+
+      <Footer />
+      <BackToTop />
     </MotionConfig>
   );
 }
