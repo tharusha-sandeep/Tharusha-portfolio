@@ -9,6 +9,7 @@ import Hero from './sections/Hero.jsx';
 import About from './sections/About.jsx';
 import Skills from './sections/Skills.jsx';
 import Experience from './sections/Experience.jsx';
+import Projects from './sections/Projects.jsx';
 import Education from './sections/Education.jsx';
 import styles from './App.module.css';
 
@@ -47,7 +48,7 @@ export default function App() {
         <About />
         <Skills />
         <Experience />
-        <PlaceholderSection id="projects" title="Featured Projects" phase="Phase 6" />
+        <Projects />
         <Education />
         <PlaceholderSection id="contact" title="Contact" phase="Phase 7" />
       </main>

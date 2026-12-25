@@ -11,7 +11,7 @@
 - [x] **Phase 3:** Navbar, ScrollProgress & Hero section
 - [x] **Phase 4:** About & Technical Skills sections
 - [x] **Phase 5:** Experience & Education timelines
-- [ ] **Phase 6:** Featured Projects showcase, modal & GitHub activity strip
+- [x] **Phase 6:** Featured Projects showcase, modal & GitHub activity strip
 - [ ] **Phase 7:** Contact section & Footer
 - [ ] **Phase 8:** Motion animations, interactive terminal, 3D tilt & particles
 - [ ] **Phase 9:** Responsive optimization & accessibility audit
@@ -34,3 +34,7 @@
   - Implemented `Experience` (`src/sections/Experience.jsx`, `03 / EXPERIENCE`) from `workExperience` (Raxwo (Pvt) Ltd, Starting 28 Dec 2026, 6-Month Internship) and `Education` (`src/sections/Education.jsx`, `05 / EDUCATION`) from `educationHistory` (Bachelor of Science (Honours) in Information Technology, SLIIT – Kandy Uni, 2023 – 2027) with zero fabricated responsibilities or coursework.
   - Updated `src/App.jsx` preserving exact section order (`Hero` → `About` → `Skills` → `Experience` → `#projects` → `Education` → `#contact`).
   - Added `tests/Experience.test.jsx`, `tests/Education.test.jsx`, and updated `tests/App.test.jsx` (`22/22` Vitest tests passing, clean `eslint .`, `vite build`, and Vite dev server boot).
+- **Phase 6 (Completed):**
+  - Added `useGitHubRepos` (`src/hooks/useGitHubRepos.js`) fetching `https://api.github.com/users/tharusha-sandeep/repos?sort=updated&per_page=6` with `AbortController` cleanup, 15-minute `sessionStorage` caching, and graceful static fallback derived from `src/data/projects.js` on offline/`403` rate-limit responses.
+  - Implemented `ProjectCard`, accessible `ProjectModal` (focus management, focus trap, body scroll lock, `Escape`/backdrop/close dismissal, separated Team Context vs. My Contributions), `GitHubShowcase`, and `Projects` (`04 / PROJECTS` with `All` / `Individual` / `Team` scope filters).
+  - Replaced `#projects` placeholder in `src/App.jsx`, added `tests/Projects.test.jsx`, and updated `tests/App.test.jsx` (`27/27` Vitest tests passing with zero warnings, clean `eslint .`, `vite build`, and Vite dev server boot).
