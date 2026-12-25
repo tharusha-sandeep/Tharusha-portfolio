@@ -2,8 +2,8 @@ import { render, screen, within } from '@testing-library/react';
 import App from '../src/App.jsx';
 import { profile } from '../src/data/profile.js';
 
-describe('App Phase 4 shell', () => {
-  it('renders skip link, main landmark, hero, About, Skills, and all 7 section anchors', () => {
+describe('App Phase 5 shell', () => {
+  it('renders skip link, main landmark, real sections through Phase 5, and remaining placeholders in order', () => {
     const { container } = render(<App />);
 
     expect(screen.getByRole('link', { name: /Skip to content/i })).toHaveAttribute(
@@ -15,25 +15,27 @@ describe('App Phase 4 shell', () => {
       screen.getByRole('heading', { level: 1, name: profile.fullName })
     ).toBeInTheDocument();
 
-    profile.navLinks.forEach(({ id }) => {
-      expect(container.querySelector(`section#${id}`)).toBeInTheDocument();
-    });
+    const sections = Array.from(container.querySelectorAll('main > section'));
+    expect(sections.map((el) => el.id)).toEqual(profile.navLinks.map((link) => link.id));
 
-    const aboutSection = container.querySelector('section#about');
+    const experienceSection = container.querySelector('section#experience');
     expect(
-      within(aboutSection).getByRole('heading', {
-        level: 2,
-        name: /Software Engineering & Full-Stack Focus/i,
-      })
+      within(experienceSection).getByRole('heading', { level: 2, name: /Work Experience/i })
     ).toBeInTheDocument();
+    expect(within(experienceSection).getByText(/Raxwo \(Pvt\) Ltd/i)).toBeInTheDocument();
 
-    const skillsSection = container.querySelector('section#skills');
+    const educationSection = container.querySelector('section#education');
     expect(
-      within(skillsSection).getByRole('heading', {
-        level: 2,
-        name: /Technical Stack & Core Foundations/i,
-      })
+      within(educationSection).getByRole('heading', { level: 2, name: /^Education$/i })
     ).toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/scheduled for Phase 4/i);
+    expect(within(educationSection).getByText(/SLIIT/i)).toBeInTheDocument();
+
+    const projectsSection = container.querySelector('section#projects');
+    expect(within(projectsSection).getByText(/scheduled for Phase 6/i)).toBeInTheDocument();
+
+    const contactSection = container.querySelector('section#contact');
+    expect(within(contactSection).getByText(/scheduled for Phase 7/i)).toBeInTheDocument();
+
+    expect(container.textContent).not.toMatch(/scheduled for Phase 5/i);
   });
 });

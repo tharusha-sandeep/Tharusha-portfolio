@@ -10,7 +10,7 @@
 - [x] **Phase 2:** Project initialization, Vitest/ESLint setup, data modules & GitHub remote setup
 - [x] **Phase 3:** Navbar, ScrollProgress & Hero section
 - [x] **Phase 4:** About & Technical Skills sections
-- [ ] **Phase 5:** Experience & Education timelines
+- [x] **Phase 5:** Experience & Education timelines
 - [ ] **Phase 6:** Featured Projects showcase, modal & GitHub activity strip
 - [ ] **Phase 7:** Contact section & Footer
 - [ ] **Phase 8:** Motion animations, interactive terminal, 3D tilt & particles
@@ -29,3 +29,8 @@
   - Implemented `About` (`src/sections/About.jsx`) with verified narrative and 2×2 quick-fact cards (Raxwo internship, SLIIT degree, Mawanella location, Sinhala/English languages; zero fabricated claims, no outdated "seeking" wording, no phone number).
   - Implemented `Skills` (`src/sections/Skills.jsx`) rendering all 6 verified categories from `src/data/skills.js` cleanly with `lucide-react` icons and no fake proficiency bars or unverified technologies.
   - Replaced `#about` and `#skills` placeholders in `src/App.jsx`, added `tests/About.test.jsx` and `tests/Skills.test.jsx`, and updated `tests/App.test.jsx` (`18/18` Vitest tests passing, clean `eslint .`, `vite build`, and Vite dev server boot).
+- **Phase 5 (Completed):**
+  - Added reusable `Timeline` primitive (`src/components/common/Timeline.jsx` + `Timeline.module.css`) with left accent rail, glowing node indicator, `GlassCard` entry panel, status/period/location badges, summary, and details list.
+  - Implemented `Experience` (`src/sections/Experience.jsx`, `03 / EXPERIENCE`) from `workExperience` (Raxwo (Pvt) Ltd, Starting 28 Dec 2026, 6-Month Internship) and `Education` (`src/sections/Education.jsx`, `05 / EDUCATION`) from `educationHistory` (Bachelor of Science (Honours) in Information Technology, SLIIT – Kandy Uni, 2023 – 2027) with zero fabricated responsibilities or coursework.
+  - Updated `src/App.jsx` preserving exact section order (`Hero` → `About` → `Skills` → `Experience` → `#projects` → `Education` → `#contact`).
+  - Added `tests/Experience.test.jsx`, `tests/Education.test.jsx`, and updated `tests/App.test.jsx` (`22/22` Vitest tests passing, clean `eslint .`, `vite build`, and Vite dev server boot).

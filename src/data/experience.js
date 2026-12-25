@@ -17,7 +17,7 @@ export const workExperience = [
 export const educationHistory = [
   {
     id: 'sliit-bsc-it',
-    title: 'BSc (Hons) in Information Technology',
+    title: 'Bachelor of Science (Honours) in Information Technology',
     organization: 'Sri Lanka Institute of Information Technology (SLIIT – Kandy Uni)',
     location: null,
     period: '2023 – 2027',
@@ -25,8 +25,8 @@ export const educationHistory = [
     summary:
       'Undergraduate IT degree focused on Software Engineering and Full-Stack Development.',
     details: [
-      '4th-year undergraduate (2023–2027).',
-      'Coursework spanning Object-Oriented Programming (Python), Data Structures & Algorithms, Software Engineering Fundamentals, and Database Design.',
+      'Current standing: 4th-year undergraduate (2023–2027).',
+      'Focus areas: Software Engineering and Full-Stack Development.',
     ],
   },
 ];
