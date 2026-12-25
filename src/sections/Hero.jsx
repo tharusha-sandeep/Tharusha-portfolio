@@ -89,6 +89,10 @@ export default function Hero() {
                   <img
                     src={profile.avatarPath}
                     alt={`Portrait of ${profile.fullName}`}
+                    width={1600}
+                    height={1600}
+                    decoding="async"
+                    fetchPriority="high"
                     className={styles.portraitImage}
                     onError={() => setAvatarFailed(true)}
                   />

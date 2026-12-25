@@ -67,7 +67,7 @@
 .profileLink:hover {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
-  color: #ffffff;
+  color: var(--text-on-accent);
 }
 
 .grid {

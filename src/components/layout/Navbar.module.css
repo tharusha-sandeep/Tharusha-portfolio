@@ -70,6 +70,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
@@ -89,13 +90,14 @@
 }
 
 .navLinkActive {
-  color: #ffffff;
+  color: var(--text-on-accent);
+  font-weight: 700;
   background: var(--accent-primary);
   box-shadow: 0 0 20px var(--accent-glow);
 }
 
 .navLinkActive:hover {
-  color: #ffffff;
+  color: var(--text-on-accent);
   background: var(--accent-hover);
 }
 
@@ -110,8 +112,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background: var(--bg-glass);
@@ -132,7 +134,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  height: 40px;
+  min-height: 44px;
   padding: 0 1rem;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
@@ -149,7 +151,7 @@
 .cvButton:hover {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
-  color: #ffffff;
+  color: var(--text-on-accent);
 }
 
 .menuButton {
@@ -172,9 +174,13 @@
   background: var(--bg-glass-hover);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1150px) {
+  .navList {
+    gap: 0.1rem;
+  }
+
   .navLink {
-    padding: 0.42rem 0.65rem;
+    padding: 0.42rem 0.62rem;
     font-size: 0.8125rem;
   }
 }

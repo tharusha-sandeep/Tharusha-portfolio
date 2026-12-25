@@ -23,7 +23,8 @@
   /* Typography Colors (WCAG AA+ on #080B12) */
   --text-primary: #F1F5F9;
   --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-muted: #8899B0;
+  --text-on-accent: #080B12;
   --status-online: #34D399;
   --status-error: #F87171;
 

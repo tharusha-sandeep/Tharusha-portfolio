@@ -8,6 +8,7 @@
 .infoCard,
 .formCard {
   padding: clamp(1.5rem, 3vw, 2rem);
+  min-width: 0;
 }
 
 .infoCard {
@@ -102,7 +103,7 @@
 
 .copyBtn:hover {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--text-on-accent);
 }
 
 .copyFeedback {
@@ -167,7 +168,7 @@
 
 .cvDownload:hover {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--text-on-accent);
 }
 
 .form {
@@ -225,9 +226,14 @@
 
 .input:focus,
 .textarea:focus {
-  outline: none;
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(57, 139, 255, 0.28);
+}
+
+.input:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
 .inputError {
@@ -253,9 +259,9 @@
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-pill);
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--text-on-accent);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
   box-shadow: var(--shadow-accent);
   transition:
     background-color var(--transition-fast),

@@ -14,7 +14,8 @@
 .dialog {
   width: 100%;
   max-width: 720px;
-  max-height: min(88vh, 780px);
+  max-height: min(85vh, 780px);
+  max-height: min(85dvh, 780px);
   display: flex;
   flex-direction: column;
   background: var(--bg-secondary);
@@ -32,6 +33,7 @@
   padding: 1.35rem 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
   background: rgba(15, 23, 42, 0.65);
+  flex-shrink: 0;
 }
 
 .headerContent {
@@ -100,7 +102,9 @@
 
 .body {
   padding: 1.5rem;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
@@ -200,6 +204,7 @@
   padding: 1rem 1.5rem;
   border-top: 1px solid var(--border-subtle);
   background: rgba(15, 23, 42, 0.65);
+  flex-shrink: 0;
 }
 
 .repoCta {
@@ -211,13 +216,25 @@
   padding: 0.6rem 1.25rem;
   border-radius: var(--radius-pill);
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--text-on-accent);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
   box-shadow: var(--shadow-accent);
   transition: background-color var(--transition-fast);
 }
 
 .repoCta:hover {
   background: var(--accent-hover);
+}
+
+@media (max-width: 639px) {
+  .backdrop {
+    padding: 0.75rem;
+  }
+
+  .header,
+  .body,
+  .footer {
+    padding-inline: 1.1rem;
+  }
 }

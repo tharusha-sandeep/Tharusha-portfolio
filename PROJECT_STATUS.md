@@ -14,7 +14,7 @@
 - [x] **Phase 6:** Featured Projects showcase, modal & GitHub activity strip
 - [x] **Phase 7:** Contact section & Footer
 - [x] **Phase 8:** Motion animations, interactive terminal, 3D tilt & particles
-- [ ] **Phase 9:** Responsive optimization & accessibility audit
+- [x] **Phase 9:** Responsive optimization & accessibility audit
 - [ ] **Phase 10:** Automated testing, QA, performance & security verification
 - [ ] **Phase 11:** Documentation (`README.md`), final GitHub push & Vercel deployment
 
@@ -50,3 +50,10 @@
   - Upgraded `DeveloperTerminal` (`src/components/interactive/DeveloperTerminal.jsx` + `DeveloperTerminal.module.css`) to a full interactive CLI supporting all 9 commands from `src/data/terminalCommands.js`, `ArrowUp`/`ArrowDown` history navigation, clickable quick-command chips, and internal-only scroll.
   - Implemented `TiltCard` (`src/components/interactive/TiltCard.jsx` + `TiltCard.module.css`) wrapping `ProjectCard` with clamped `±5deg` 3D tilt and subtle blue cursor sheen, automatically disabled on touch/coarse pointers and `prefers-reduced-motion`.
   - Added `IntersectionObserver` and `HTMLCanvasElement.prototype.getContext` fallbacks in `tests/setup.js`, plus `tests/DeveloperTerminal.test.jsx`, `tests/TiltCard.test.jsx`, and `tests/ParticleField.test.jsx` (`44/44` Vitest tests passing across 14 suites with zero warnings, clean `eslint .`, `vite build`, and Vite dev server boot).
+- **Phase 9 (Completed):**
+  - Raised `--text-muted` from `#64748B` to `#8899B0` (`6.78:1` on `#080B12`, `6.43:1` on `--bg-glass`) and introduced `--text-on-accent: #080B12` (`5.92:1` on `#398BFF`, `7.56:1` on `#5CA2FF`) across all filled accent buttons, active pills, and skip link for WCAG 2.1 AA compliance.
+  - Added `scroll-behavior: auto` reduced-motion safeguard and `section[id] { scroll-margin-top: calc(var(--nav-height) + 16px) }` in `src/styles/global.css`.
+  - Audited responsive layouts (`360px`–`1440px+`): enforced `min-width: 0` on grid/card children, `overflow-wrap: anywhere` on terminal output, `overflow: clip` on `ProjectCard`, `max-height: min(85dvh, 780px)` on `ProjectModal`, tightened `901px–1150px` desktop navbar pill spacing, and verified `>= 44×44px` touch targets on navbar links/icons, terminal chips/input, and filter buttons.
+  - Replaced `<header>` in `SectionHeader.jsx` with `<div>` so only `Navbar` holds the top-level `banner` landmark; added focus move-in, `Tab` focus trap, body scroll lock, and `Escape` focus restoration in `MobileMenu.jsx`.
+  - Added `width={1600}`, `height={1600}`, `decoding="async"`, `fetchPriority="high"`, and `object-position: center 20%` on the portrait image (`1600×1600`), plus `theme-color` and verified Open Graph metadata in `index.html`.
+  - Added `tests/Accessibility.test.jsx` (`48/48` Vitest tests passing across 15 suites with zero warnings, clean `eslint .`, `vite build`, and Vite dev server boot).

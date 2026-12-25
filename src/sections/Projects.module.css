@@ -10,6 +10,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   padding: 0.5rem 1.15rem;
   border-radius: var(--radius-pill);
@@ -32,14 +33,15 @@
 }
 
 .filterButtonActive {
-  color: #ffffff;
+  color: var(--text-on-accent);
+  font-weight: 700;
   background: var(--accent-primary);
   border-color: var(--accent-primary);
   box-shadow: 0 0 18px var(--accent-glow);
 }
 
 .filterButtonActive:hover {
-  color: #ffffff;
+  color: var(--text-on-accent);
   background: var(--accent-hover);
   border-color: var(--accent-hover);
 }

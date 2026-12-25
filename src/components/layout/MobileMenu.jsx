@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Download } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../common/SocialIcons.jsx';
 import styles from './MobileMenu.module.css';
@@ -14,20 +14,55 @@ export default function MobileMenu({
   cvPath,
   triggerRef,
 }) {
+  const drawerRef = useRef(null);
+
   useEffect(() => {
     if (!isOpen) {
       return undefined;
     }
 
+    const triggerElement = triggerRef?.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusableInDrawer = drawerRef.current?.querySelectorAll(
+      'a[href], button, [tabindex]:not([tabindex="-1"])'
+    );
+    focusableInDrawer?.[0]?.focus();
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
-        triggerRef?.current?.focus();
+        triggerElement?.focus();
+        return;
+      }
+
+      if (event.key === 'Tab' && drawerRef.current) {
+        const focusable = drawerRef.current.querySelectorAll(
+          'a[href], button, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) {
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose, triggerRef]);
 
   if (!isOpen) {
@@ -43,6 +78,7 @@ export default function MobileMenu({
         data-testid="mobile-menu-backdrop"
       />
       <div
+        ref={drawerRef}
         id="mobile-navigation-drawer"
         className={styles.drawer}
         role="dialog"
